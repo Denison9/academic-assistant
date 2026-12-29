@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: academic_assistant
+      POSTGRES_USER: academic
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - academic-data:/var/lib/postgresql
+
+volumes:
+  academic-data:
